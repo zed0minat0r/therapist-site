@@ -3494,3 +3494,38 @@ textarea:focus-visible {
   .nav__links { gap: 20px; }
   .nav__links a { font-size: 12px; letter-spacing: 0.05em; }
 }
+
+/* NAV FADE, smoothed 2026-12-17 (Matt: the bar needs to fade in and out more smoothly).
+   Before: the bar's own background, blur and shadow were switched on when you scrolled. A blur cannot fade, so it
+   popped, and the name, links and menu icon changed colour at a different speed from the background.
+   Now: the cream backing is its own layer that fades with opacity only (the cheapest thing a phone can animate),
+   there is no blur, and every colour in the bar changes over the same 0.5s with the same easing. */
+.nav,
+.nav.is-scrolled {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  transition: padding 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(247,242,234,0.98);
+  box-shadow: 0 1px 0 rgba(46,74,42,0.08), 0 6px 24px rgba(26,46,23,0.06);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  will-change: opacity;
+}
+.nav.is-scrolled::before { opacity: 1; }
+.nav__brand { transition: color 0.5s ease, text-shadow 0.5s ease; }
+.nav__links a { transition: color 0.5s ease, letter-spacing 0.4s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.nav__toggle span { transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.25s ease, background 0.5s ease; }
+@media (max-width: 900px) {
+  /* the menu card eases in and out at one speed instead of snapping shut */
+  .nav__links { transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0.38s; }
+  .nav__links.is-open { transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+}
