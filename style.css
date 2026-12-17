@@ -2178,8 +2178,9 @@ h2 em, h1 em {
      Tapping outside it closes it (main.js). */
   .nav__links {
     position: absolute;
-    top: calc(100% + 8px); right: 14px; left: auto;
-    width: min(290px, calc(100vw - 28px));
+    top: calc(100% + 8px); left: 0; right: 0;
+    margin: 0 auto;                       /* centred under the bar (Matt 2026-12-17: it sat off to the right) */
+    width: min(320px, calc(100vw - 40px));
     height: auto;
     background: var(--parchment);
     border: 1px solid rgba(46,74,42,0.12);
@@ -2194,7 +2195,7 @@ h2 em, h1 em {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px) scale(0.97);
-    transform-origin: top right;
+    transform-origin: top center;
     transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0.3s;
     z-index: 999;
   }
@@ -2206,6 +2207,8 @@ h2 em, h1 em {
     width: 100%;
     min-height: 48px;
     padding: 0 4px;
+    justify-content: center;
+    text-align: center;
     font-size: 16px;
     color: var(--ink);
     text-shadow: none;
