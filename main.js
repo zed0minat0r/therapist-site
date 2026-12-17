@@ -70,9 +70,15 @@
       toggle.classList.toggle('is-open', open);
       nav.classList.toggle('is-menu-open', open);
       toggle.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
+      document.body.style.overflow = '';
     });
 
+    /* the menu is a small card now: a tap anywhere outside it closes it */
+    document.addEventListener('pointerdown', function (e) {   /* pointerdown, because iPhones do not send click for taps on plain page content */
+      if (!links.classList.contains('is-open') || links.contains(e.target) || toggle.contains(e.target)) return;
+      links.classList.remove('is-open'); toggle.classList.remove('is-open'); nav.classList.remove('is-menu-open');
+      toggle.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+    });
     links.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         links.classList.remove('is-open');
